@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MacBook 全产品线配置与价格对照</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-top: #f7f8fb;
+      --bg-bottom: #eef2f7;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-strong: rgba(255, 255, 255, 0.92);
+      --surface-soft: rgba(245, 247, 251, 0.92);
+      --text: #101828;
+      --muted: #475467;
+      --line: rgba(16, 24, 40, 0.08);
+      --shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+      --shadow-soft: 0 8px 28px rgba(15, 23, 42, 0.06);
+      --air: #0a84ff;
+      --pro: #1d2939;
+      --neo: #ff7a00;
+      --accent: #0071e3;
+      --accent-soft: rgba(0, 113, 227, 0.12);
+      --success-soft: rgba(9, 105, 84, 0.10);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      line-height: 1.55;
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.86), transparent 36%),
+        linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .page {
+      width: min(1440px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 42px;
+    }
+
+    .hero,
+    .overview-shell,
+    .selector-band,
+    .detail-shell,
+    .notes {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.55fr);
+      gap: 20px;
+      padding: clamp(24px, 4vw, 40px);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #667085;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 880px;
+      font-size: clamp(30px, 4vw, 54px);
+      line-height: 1.04;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 860px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .metric-card {
+      background: var(--surface-strong);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .metric-card span {
+      display: block;
+      color: #667085;
+      font-size: 13px;
+    }
+
+    .metric-card strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 28px;
+      line-height: 1.05;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .overview-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+      gap: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .overview-panel,
+    .action-panel {
+      background: var(--surface-strong);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .overview-label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .overview-panel h2,
+    .detail-head h2,
+    .notes h2 {
+      margin: 14px 0 0;
+      font-size: 30px;
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .overview-copy {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .overview-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .meta-pill,
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid rgba(16, 24, 40, 0.06);
+      color: #344054;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .overview-facts,
+    .machine-specs {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .fact,
+    .spec {
+      display: grid;
+      grid-template-columns: 100px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+    }
+
+    .fact b,
+    .spec dt {
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .fact span,
+    .spec dd {
+      margin: 0;
+      color: #344054;
+      font-size: 14px;
+    }
+
+    .line-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .line-mini {
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      padding: 16px;
+    }
+
+    .line-mini strong {
+      display: block;
+      font-size: 18px;
+      line-height: 1.15;
+    }
+
+    .line-mini p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .line-mini.neo {
+      box-shadow: inset 0 3px 0 var(--neo);
+    }
+
+    .line-mini.air {
+      box-shadow: inset 0 3px 0 var(--air);
+    }
+
+    .line-mini.pro {
+      box-shadow: inset 0 3px 0 var(--pro);
+    }
+
+    .action-panel {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .field-label {
+      color: #667085;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .control,
+    .ghost-button {
+      min-height: 52px;
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(16, 24, 40, 0.10);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      padding: 0 16px;
+      font-size: 16px;
+      outline: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+
+    .control:focus-visible,
+    .ghost-button:focus-visible,
+    .segment:focus-visible {
+      border-color: rgba(0, 113, 227, 0.34);
+      box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.14);
+    }
+
+    .ghost-button {
+      cursor: pointer;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .ghost-button:hover {
+      transform: translateY(-1px);
+    }
+
+    .action-note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .selector-band {
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .selector-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .selector-head h2 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .selector-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(16, 24, 40, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .segment {
+      min-width: 88px;
+      min-height: 46px;
+      border: 0;
+      border-radius: 14px;
+      background: transparent;
+      color: #344054;
+      padding: 0 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .segment:hover {
+      background: rgba(0, 113, 227, 0.08);
+    }
+
+    .segment.active {
+      background: linear-gradient(180deg, #1e8fff, #0071e3);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(0, 113, 227, 0.22);
+    }
+
+    .detail-shell {
+      padding: 18px;
+    }
+
+    .detail-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: end;
+      padding: 8px 4px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .detail-head p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: #0a6b53;
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .machine-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 18px;
+    }
+
+    .machine-card {
+      border-radius: 20px;
+      background: var(--surface-strong);
+      border: 1px solid rgba(16, 24, 40, 0.08);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .machine-card.neo {
+      border-top: 4px solid var(--neo);
+    }
+
+    .machine-card.air {
+      border-top: 4px solid var(--air);
+    }
+
+    .machine-card.pro {
+      border-top: 4px solid var(--pro);
+    }
+
+    .machine-top {
+      padding: 20px 20px 14px;
+      border-bottom: 1px solid rgba(16, 24, 40, 0.06);
+    }
+
+    .machine-top-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: start;
+    }
+
+    .machine-top h3 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.16;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .machine-subtitle {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .line-tag,
+    .price-tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .line-tag.air {
+      background: rgba(10, 132, 255, 0.10);
+      color: var(--air);
+    }
+
+    .line-tag.pro {
+      background: rgba(29, 41, 57, 0.10);
+      color: var(--pro);
+    }
+
+    .line-tag.neo {
+      background: rgba(255, 122, 0, 0.12);
+      color: #c25400;
+    }
+
+    .price-tag {
+      background: rgba(16, 24, 40, 0.05);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .machine-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .machine-body {
+      padding: 16px 20px 20px;
+    }
+
+    .machine-foot {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(16, 24, 40, 0.06);
+    }
+
+    .foot-block {
+      border-radius: 16px;
+      background: var(--surface-soft);
+      padding: 12px 14px;
+    }
+
+    .foot-block b {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .foot-block span {
+      color: #344054;
+      font-size: 14px;
+    }
+
+    .empty-state {
+      padding: 32px 16px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .notes {
+      margin-top: 18px;
+      padding: 22px;
+    }
+
+    .notes ul {
+      margin: 14px 0 0;
+      padding-left: 20px;
+      color: #344054;
+    }
+
+    .notes li + li {
+      margin-top: 8px;
+    }
+
+    @media (max-width: 1120px) {
+      .hero,
+      .overview-shell,
+      .machine-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .line-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: min(100%, calc(100% - 20px));
+        padding: 14px 0 24px;
+      }
+
+      .hero,
+      .overview-shell,
+      .selector-band,
+      .detail-shell,
+      .notes {
+        border-radius: 20px;
+      }
+
+      .hero,
+      .overview-shell,
+      .selector-band,
+      .detail-shell {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .segment {
+        min-width: 72px;
+        padding: 0 14px;
+      }
+
+      .fact,
+      .spec {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .overview-panel h2,
+      .detail-head h2 {
+        font-size: 26px;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .machine-card,
+      .overview-panel,
+      .action-panel,
+      .selector-band {
+        transition: transform 220ms ease, box-shadow 220ms ease;
+      }
+
+      .machine-card:hover,
+      .overview-panel:hover,
+      .action-panel:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .hero,
+      .overview-shell,
+      .selector-band,
+      .detail-shell,
+      .notes,
+      .machine-card,
+      .metric-card,
+      .overview-panel,
+      .action-panel {
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">中国大陆在售 MacBook 对照表</p>
+        <h1 id="title">按 Neo、Air、Pro 三条产品线查看配置、价格和适用场景</h1>
+        <p class="lead">整理时间：2026-05-12。参数以 Apple 中国大陆官网技术规格为主，价格包含官方起售价与已公开记录到的京东活动参考价；淘宝、拼多多实时价受登录、地区补贴和券影响较大，页面中以“待实时核价”标注。</p>
+      </div>
+      <aside class="hero-metrics" aria-label="汇总">
+        <div class="metric-card"><span>产品线</span><strong>3</strong></div>
+        <div class="metric-card"><span>细分机型</span><strong>13</strong></div>
+        <div class="metric-card"><span>官方起价</span><strong>¥4,599</strong></div>
+        <div class="metric-card"><span>最高可选内存</span><strong>128GB</strong></div>
+      </aside>
+    </section>
+
+    <section class="overview-shell" aria-label="当前产品线概览">
+      <div class="overview-panel" id="overview"></div>
+      <aside class="action-panel" aria-label="搜索和操作">
+        <label class="field-label" for="search">搜索具体配置</label>
+        <input class="control" id="search" type="search" placeholder="M5 Pro、32GB、15 英寸、¥9999">
+        <button class="ghost-button" type="button" id="print">打印/另存 PDF</button>
+        <p class="action-note">筛选和搜索会直接更新下方具体机型条目，不再使用当前这类过宽表格。</p>
+      </aside>
+    </section>
+
+    <section class="selector-band" aria-label="产品线选择">
+      <div class="selector-head">
+        <div>
+          <h2>产品线选择</h2>
+          <p>这里选择的内容会直接对应到下方的具体机型。</p>
+        </div>
+        <div class="segmented" role="group" aria-label="产品线筛选">
+          <button class="segment active" type="button" data-filter="all">全部</button>
+          <button class="segment" type="button" data-filter="Neo">Neo</button>
+          <button class="segment" type="button" data-filter="Air">Air</button>
+          <button class="segment" type="button" data-filter="Pro">Pro</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-shell" id="details" aria-labelledby="detail-title">
+      <div class="detail-head">
+        <div>
+          <h2 id="detail-title">具体机型条目</h2>
+          <p>每张卡片对应一个可选配置档，便于直接比处理器、内存、硬盘、屏幕、接口和价格。</p>
+        </div>
+        <div class="count-badge" id="row-count" aria-live="polite"></div>
+      </div>
+      <div class="machine-grid" id="rows"></div>
+    </section>
+
+    <section class="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">核价说明</h2>
+      <ul>
+        <li>官方参数来源：Apple 中国大陆 MacBook Neo、MacBook Air、MacBook Pro 技术规格页和购买页。</li>
+        <li>电商价来源：公开可访问的京东自营活动/优惠聚合记录。淘宝、拼多多常需要登录、定位和领券后才能看到最终价，建议下单前逐 SKU 重新核价。</li>
+        <li>同一芯片名称下，CPU/GPU 核心、内存带宽、外接屏数量和接口规格可能不同，尤其是 Pro 线的 M5、M5 Pro、M5 Max。</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const machines = [
+      {
+        line: "Neo",
+        model: "MacBook Neo 13",
+        subtitle: "入门款",
+        processor: "Apple A18 Pro",
+        cores: "6 核 CPU：2 性能 + 4 能效；5 核 GPU；16 核神经网络引擎；60GB/s 内存带宽",
+        memory: "8GB 统一内存",
+        storage: "256GB 或 512GB SSD",
+        display: "13.0 英寸 Liquid Retina，2408 x 1506，219 ppi，500 尼特，10 亿色彩，sRGB",
+        battery: "最长 16 小时流媒体视频；最长 11 小时无线网页；36.5Wh",
+        ports: "USB 3 USB-C x1，USB 2 USB-C x1，3.5mm 耳机孔；最多 1 台 4K/60Hz 外接显示器",
+        wireless: "Wi-Fi 6E，蓝牙 6；1080p FaceTime 摄像头",
+        weight: "1.23kg",
+        official: "¥4,599 起",
+        ecommerce: "京东自营记录：¥4,599；叠政府补贴曾到约 ¥3,889.6。淘宝/拼多多待实时核价",
+        advice: "只适合预算优先和轻办公；不建议重度多任务。"
+      },
+      {
+        line: "Neo",
+        model: "MacBook Neo 13",
+        subtitle: "512GB / Touch ID 版",
+        processor: "Apple A18 Pro",
+        cores: "6 核 CPU：2 性能 + 4 能效；5 核 GPU；16 核神经网络引擎；60GB/s 内存带宽",
+        memory: "8GB 统一内存",
+        storage: "512GB SSD",
+        display: "13.0 英寸 Liquid Retina，2408 x 1506，219 ppi，500 尼特，10 亿色彩，sRGB",
+        battery: "最长 16 小时流媒体视频；最长 11 小时无线网页；36.5Wh",
+        ports: "USB 3 USB-C x1，USB 2 USB-C x1，3.5mm 耳机孔；最多 1 台 4K/60Hz 外接显示器",
+        wireless: "Wi-Fi 6E，蓝牙 6；1080p FaceTime 摄像头；支持 Touch ID",
+        weight: "1.23kg",
+        official: "约 ¥5,399 起",
+        ecommerce: "电商促销通常低于官方价，需按 512GB SKU 实时核价",
+        advice: "如果必须选 Neo，512GB 版更耐用，也补上了 Touch ID。"
+      },
+      {
+        line: "Air",
+        model: "MacBook Air 13 M5",
+        subtitle: "10 核 CPU / 8 核 GPU 基础款",
+        processor: "Apple M5",
+        cores: "10 核 CPU：4 超级核心 + 6 能效核心；8 核 GPU；16 核神经网络引擎；153GB/s 内存带宽",
+        memory: "16GB 起，可选 24GB 或 32GB",
+        storage: "512GB 起，可选 1TB / 2TB / 4TB",
+        display: "13.6 英寸 Liquid Retina，2560 x 1664，224 ppi，500 尼特，P3，原彩",
+        battery: "最长 18 小时流媒体视频；最长 15 小时无线网页；53.8Wh",
+        ports: "MagSafe 3，雷雳 4 USB-C x2，3.5mm 耳机孔；最多 2 台外接显示器",
+        wireless: "Apple N1，Wi-Fi 7，蓝牙 6，Thread；1200 万像素 Center Stage",
+        weight: "1.23kg",
+        official: "¥8,499 起",
+        ecommerce: "京东自营活动记录：约 ¥7,224.2；叠教育/补贴记录约 ¥6,646.15。淘宝/拼多多待实时核价",
+        advice: "最均衡的主力本；多数人优先选 16GB/512GB。"
+      },
+      {
+        line: "Air",
+        model: "MacBook Air 13 M5",
+        subtitle: "10 核 CPU / 10 核 GPU 升级款",
+        processor: "Apple M5",
+        cores: "10 核 CPU：4 超级核心 + 6 能效核心；10 核 GPU；16 核神经网络引擎；153GB/s 内存带宽",
+        memory: "16GB 或 24GB 起，可选 32GB",
+        storage: "512GB 或 1TB 起，可选 2TB / 4TB",
+        display: "13.6 英寸 Liquid Retina，2560 x 1664，224 ppi，500 尼特，P3，原彩",
+        battery: "最长 18 小时流媒体视频；最长 15 小时无线网页；53.8Wh",
+        ports: "MagSafe 3，雷雳 4 USB-C x2，3.5mm 耳机孔；最多 2 台外接显示器",
+        wireless: "Apple N1，Wi-Fi 7，蓝牙 6，Thread；1200 万像素 Center Stage",
+        weight: "1.23kg",
+        official: "按选配变化",
+        ecommerce: "需按 10 核 GPU、内存、硬盘 SKU 实时核价",
+        advice: "适合轻创作和更长使用周期；预算有限先升级内存。"
+      },
+      {
+        line: "Air",
+        model: "MacBook Air 15 M5",
+        subtitle: "大屏轻薄款",
+        processor: "Apple M5",
+        cores: "10 核 CPU：4 超级核心 + 6 能效核心；10 核 GPU；16 核神经网络引擎；153GB/s 内存带宽",
+        memory: "16GB 或 24GB 起，可选 32GB",
+        storage: "512GB 或 1TB 起，可选 2TB / 4TB",
+        display: "15.3 英寸 Liquid Retina，2880 x 1864，224 ppi，500 尼特，P3，原彩",
+        battery: "最长 18 小时流媒体视频；最长 15 小时无线网页；66.5Wh",
+        ports: "MagSafe 3，雷雳 4 USB-C x2，3.5mm 耳机孔；最多 2 台外接显示器",
+        wireless: "Apple N1，Wi-Fi 7，蓝牙 6，Thread；1200 万像素 Center Stage",
+        weight: "1.51kg",
+        official: "¥9,999 起",
+        ecommerce: "京东自营教育+政府补贴记录：约 ¥7,819.15。淘宝/拼多多待实时核价",
+        advice: "经常分屏、表格、写作和远程会议优先考虑。"
+      },
+      {
+        line: "Air",
+        model: "MacBook Air 15 M5",
+        subtitle: "24GB / 1TB 进阶款",
+        processor: "Apple M5",
+        cores: "10 核 CPU：4 超级核心 + 6 能效核心；10 核 GPU；16 核神经网络引擎；153GB/s 内存带宽",
+        memory: "24GB 统一内存",
+        storage: "1TB SSD",
+        display: "15.3 英寸 Liquid Retina，2880 x 1864，224 ppi，500 尼特，P3，原彩",
+        battery: "最长 18 小时流媒体视频；最长 15 小时无线网页；66.5Wh",
+        ports: "MagSafe 3，雷雳 4 USB-C x2，3.5mm 耳机孔；最多 2 台外接显示器",
+        wireless: "Apple N1，Wi-Fi 7，蓝牙 6，Thread；1200 万像素 Center Stage",
+        weight: "1.51kg",
+        official: "按选配变化",
+        ecommerce: "24GB / 1TB 机型需按定制 SKU 实时核价",
+        advice: "适合希望多开应用、长期使用且又不想上 Pro 的用户。"
+      },
+      {
+        line: "Pro",
+        model: "MacBook Pro 14 M5",
+        subtitle: "14 英寸基础专业款",
+        processor: "Apple M5",
+        cores: "10 核 CPU：4 超级核心 + 6 能效核心；10 核 GPU；16 核神经网络引擎；153GB/s 内存带宽",
+        memory: "16GB / 24GB / 32GB",
+        storage: "1TB 起，可选 2TB / 4TB",
+        display: "14.2 英寸 Liquid Retina XDR，3024 x 1964，254 ppi，最高 120Hz，XDR 1000 尼特持续/1600 尼特峰值，可选纳米纹理",
+        battery: "最长 24 小时流媒体视频；最长 16 小时无线网页；72.4Wh",
+        ports: "SDXC，HDMI，MagSafe 3，3.5mm 耳机孔，雷雳 4 USB-C x3",
+        wireless: "Wi-Fi 6E，蓝牙 5.3；1200 万像素 Center Stage",
+        weight: "1.55kg",
+        official: "¥13,499 起",
+        ecommerce: "未核到稳定公开活动价，需实时核价",
+        advice: "想要 XDR 屏、更多接口和更长续航，但不跑持续重负载可选。"
+      },
+      {
+        line: "Pro",
+        model: "MacBook Pro 14 M5 Pro",
+        subtitle: "14 英寸高性能款",
+        processor: "Apple M5 Pro",
+        cores: "15 核 CPU / 16 核 GPU，或 18 核 CPU / 20 核 GPU；16 核神经网络引擎；307GB/s 内存带宽",
+        memory: "24GB 起，可选 36GB / 48GB / 64GB，具体取决于芯片",
+        storage: "1TB 起，可选 2TB / 4TB",
+        display: "14.2 英寸 Liquid Retina XDR，3024 x 1964，最高 120Hz，P3，原彩，可选纳米纹理",
+        battery: "最长 22 小时流媒体视频；最长 14 小时无线网页；72.4Wh",
+        ports: "SDXC，HDMI，MagSafe 3，3.5mm 耳机孔，雷雳 5 USB-C x3",
+        wireless: "Apple N1，Wi-Fi 7，蓝牙 6，Thread；1200 万像素 Center Stage",
+        weight: "1.60kg",
+        official: "¥17,999 起",
+        ecommerce: "京东自营+国补记录：约 ¥16,409.01；淘宝/拼多多待实时核价",
+        advice: "开发、剪辑、工程软件的甜点位；比 M5 Max 更稳妥。"
+      },
+      {
+        line: "Pro",
+        model: "MacBook Pro 14 M5 Pro",
+        subtitle: "48GB / 2TB 高配款",
+        processor: "Apple M5 Pro",
+        cores: "18 核 CPU / 20 核 GPU；16 核神经网络引擎；307GB/s 内存带宽",
+        memory: "48GB 统一内存",
+        storage: "2TB SSD",
+        display: "14.2 英寸 Liquid Retina XDR，3024 x 1964，最高 120Hz，P3，原彩，可选纳米纹理",
+        battery: "最长 22 小时流媒体视频；最长 14 小时无线网页；72.4Wh",
+        ports: "SDXC，HDMI，MagSafe 3，3.5mm 耳机孔，雷雳 5 USB-C x3",
+        wireless: "Apple N1，Wi-Fi 7，蓝牙 6，Thread；1200 万像素 Center Stage",
+        weight: "1.60kg",
+        official: "按选配变化",
+        ecommerce: "48GB / 2TB 常见于官方定制或高配 SKU，需实时核价",
+        advice: "适合本地模型、复杂工程项目和高并发开发环境。"
+      },
+      {
+        line: "Pro",
+        model: "MacBook Pro 14 M5 Max",
+        subtitle: "14 英寸移动工作站",
+        processor: "Apple M5 Max",
+        cores: "18 核 CPU；32 核 GPU 或 40 核 GPU；16 核神经网络引擎；460GB/s 或 614GB/s 内存带宽",
+        memory: "36GB 起，可选 48GB / 64GB / 128GB，具体取决于 GPU 核心",
+        storage: "2TB 起，可选 4TB / 8TB",
+        display: "14.2 英寸 Liquid Retina XDR，3024 x 1964，最高 120Hz，P3，原彩，可选纳米纹理",
+        battery: "最长 20 小时流媒体视频；最长 13 小时无线网页；72.4Wh",
+        ports: "SDXC，HDMI，MagSafe 3，3.5mm 耳机孔，雷雳 5 USB-C x3",
+        wireless: "Apple N1，Wi-Fi 7，蓝牙 6，Thread；1200 万像素 Center Stage",
+        weight: "1.62kg",
+        official: "¥29,999 起",
+        ecommerce: "未核到稳定公开活动价，需实时核价",
+        advice: "适合需要高 GPU、超大内存或多路媒体引擎的移动场景。"
+      },
+      {
+        line: "Pro",
+        model: "MacBook Pro 16 M5 Pro",
+        subtitle: "16 英寸高性能款",
+        processor: "Apple M5 Pro",
+        cores: "18 核 CPU / 20 核 GPU；16 核神经网络引擎；307GB/s 内存带宽",
+        memory: "24GB 起，可选 48GB / 64GB，具体取决于芯片",
+        storage: "1TB 起，可选 2TB / 4TB",
+        display: "16.2 英寸 Liquid Retina XDR，3456 x 2234，254 ppi，最高 120Hz，XDR 1000 尼特持续/1600 尼特峰值，可选纳米纹理",
+        battery: "最长 24 小时流媒体视频；最长 17 小时无线网页；100Wh",
+        ports: "SDXC，HDMI，MagSafe 3，3.5mm 耳机孔，雷雳 5 USB-C x3",
+        wireless: "Apple N1，Wi-Fi 7，蓝牙 6，Thread；1200 万像素 Center Stage",
+        weight: "2.14kg",
+        official: "¥21,999 起",
+        ecommerce: "未核到稳定公开活动价，需实时核价",
+        advice: "需要大屏、散热余量和少外接显示器时优先。"
+      },
+      {
+        line: "Pro",
+        model: "MacBook Pro 16 M5 Max",
+        subtitle: "16 英寸旗舰专业款",
+        processor: "Apple M5 Max",
+        cores: "18 核 CPU；32 核 GPU 或 40 核 GPU；16 核神经网络引擎；460GB/s 或 614GB/s 内存带宽",
+        memory: "36GB 或 48GB 起，可选 64GB / 128GB，具体取决于 GPU 核心",
+        storage: "2TB 起，可选 4TB / 8TB",
+        display: "16.2 英寸 Liquid Retina XDR，3456 x 2234，最高 120Hz，P3，原彩，可选纳米纹理",
+        battery: "最长 22 小时流媒体视频；最长 16 小时无线网页；100Wh",
+        ports: "SDXC，HDMI，MagSafe 3，3.5mm 耳机孔，雷雳 5 USB-C x3",
+        wireless: "Apple N1，Wi-Fi 7，蓝牙 6，Thread；1200 万像素 Center Stage",
+        weight: "2.15kg",
+        official: "¥31,999 起",
+        ecommerce: "未核到稳定公开活动价，需实时核价",
+        advice: "适合重度视频、3D、音频工程、本地大模型和长期持续负载。"
+      },
+      {
+        line: "Pro",
+        model: "MacBook Pro 16 M5 Max",
+        subtitle: "64GB / 4TB 旗舰扩展款",
+        processor: "Apple M5 Max",
+        cores: "18 核 CPU；40 核 GPU；16 核神经网络引擎；614GB/s 内存带宽",
+        memory: "64GB 统一内存",
+        storage: "4TB SSD",
+        display: "16.2 英寸 Liquid Retina XDR，3456 x 2234，最高 120Hz，P3，原彩，可选纳米纹理",
+        battery: "最长 22 小时流媒体视频；最长 16 小时无线网页；100Wh",
+        ports: "SDXC，HDMI，MagSafe 3，3.5mm 耳机孔，雷雳 5 USB-C x3",
+        wireless: "Apple N1，Wi-Fi 7，蓝牙 6，Thread；1200 万像素 Center Stage",
+        weight: "2.15kg",
+        official: "按选配变化",
+        ecommerce: "旗舰定制机，通常以官方定制和高端经销商报价为主",
+        advice: "面向高码率视频、3D 渲染、音频工程和超大素材库。"
+      }
+    ];
+
+    const lineSummaries = {
+      all: {
+        label: "全部产品线",
+        title: "从入门到移动工作站，一次看清 3 条产品线",
+        description: "上方概览负责解释产品线定位，下方卡片只展示当前筛选范围内的具体机型。筛选和结果现在是一一对应关系。",
+        meta: ["3 条产品线", "13 个配置档", "官方价 ¥4,599 起"],
+        miniLines: [
+          {
+            line: "Neo",
+            title: "Neo",
+            body: "最便宜，轻办公优先，扩展和内存上限最保守。"
+          },
+          {
+            line: "Air",
+            title: "Air",
+            body: "主流轻薄线，兼顾便携、续航和日常创作。"
+          },
+          {
+            line: "Pro",
+            title: "Pro",
+            body: "专业性能线，XDR 屏、更多接口、更强散热。"
+          }
+        ]
+      },
+      Neo: {
+        label: "MacBook Neo",
+        title: "预算优先的入门便携线",
+        description: "单机型、单内存规格，结构最简单。适合网页、文档、课程和轻办公，不适合长期重度多任务。",
+        meta: ["A18 Pro", "8GB 统一内存", "¥4,599 起"],
+        facts: [
+          ["屏幕", "13.0 英寸 Liquid Retina，500 尼特，sRGB"],
+          ["接口", "USB-C x2、耳机孔，最多外接 1 台 4K/60Hz 显示器"],
+          ["建议", "只在预算严格受限时考虑，能上 Air 更稳"]
+        ]
+      },
+      Air: {
+        label: "MacBook Air",
+        title: "大多数人的主力机型",
+        description: "13 英寸偏便携，15 英寸偏分屏效率。M5 + 16GB 起步已经覆盖大多数办公、学习、开发入门和轻创作需求。",
+        meta: ["M5", "16GB 起", "¥8,499 起"],
+        facts: [
+          ["屏幕", "13.6 / 15.3 英寸 Liquid Retina，P3，500 尼特"],
+          ["接口", "MagSafe 3、2 个雷雳 4、耳机孔，最多 2 台外接显示器"],
+          ["建议", "优先 16GB / 512GB，预算多再升级 24GB 或 15 英寸"]
+        ]
+      },
+      Pro: {
+        label: "MacBook Pro",
+        title: "专业负载和多屏工作的性能线",
+        description: "提供 M5、M5 Pro、M5 Max，屏幕、接口、散热和持续性能都明显更强，适合开发、剪辑、工程和本地模型。",
+        meta: ["M5 / M5 Pro / M5 Max", "最高 128GB", "¥13,499 起"],
+        facts: [
+          ["屏幕", "14.2 / 16.2 英寸 Liquid Retina XDR，最高 120Hz"],
+          ["接口", "SDXC、HDMI、MagSafe、3 个雷雳 4 或雷雳 5"],
+          ["建议", "多数专业用户选 M5 Pro 即可，M5 Max 留给高 GPU 或大内存场景"]
+        ]
+      }
+    };
+
+    const rows = document.getElementById("rows");
+    const search = document.getElementById("search");
+    const buttons = document.querySelectorAll("[data-filter]");
+    const rowCount = document.getElementById("row-count");
+    const overview = document.getElementById("overview");
+    let activeFilter = "all";
+
+    function escapeHtml(value) {
+      return value
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function lineClass(line) {
+      return line.toLowerCase();
+    }
+
+    function renderOverview(filteredCount) {
+      const info = lineSummaries[activeFilter];
+
+      if (activeFilter === "all") {
+        overview.innerHTML = `
+          <span class="overview-label">${info.label}</span>
+          <h2>${info.title}</h2>
+          <p class="overview-copy">${info.description}</p>
+          <div class="overview-meta">
+            ${info.meta.map((item) => `<span class="meta-pill">${item}</span>`).join("")}
+            <span class="meta-pill">当前结果 ${filteredCount} 个</span>
+          </div>
+          <div class="line-strip">
+            ${info.miniLines.map((item) => `
+              <div class="line-mini ${lineClass(item.line)}">
+                <strong>${item.title}</strong>
+                <p>${item.body}</p>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      overview.innerHTML = `
+        <span class="overview-label">${info.label}</span>
+        <h2>${info.title}</h2>
+        <p class="overview-copy">${info.description}</p>
+        <div class="overview-meta">
+          ${info.meta.map((item) => `<span class="meta-pill">${item}</span>`).join("")}
+          <span class="meta-pill">当前结果 ${filteredCount} 个</span>
+        </div>
+        <div class="overview-facts">
+          ${info.facts.map(([label, value]) => `
+            <div class="fact">
+              <b>${label}</b>
+              <span>${value}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderMachines(filtered) {
+      if (!filtered.length) {
+        rows.innerHTML = `
+          <div class="empty-state">
+            当前没有匹配项。可以清空搜索词，或切换到其他产品线继续查看。
+          </div>
+        `;
+        return;
+      }
+
+      rows.innerHTML = filtered.map((item) => `
+        <article class="machine-card ${lineClass(item.line)}">
+          <div class="machine-top">
+            <div class="machine-top-head">
+              <div>
+                <h3>${escapeHtml(item.model)}</h3>
+                <span class="machine-subtitle">${escapeHtml(item.subtitle)}</span>
+              </div>
+              <span class="line-tag ${lineClass(item.line)}">${escapeHtml(item.line)}</span>
+            </div>
+            <div class="machine-meta">
+              <span class="chip">${escapeHtml(item.processor)}</span>
+              <span class="chip">${escapeHtml(item.memory)}</span>
+              <span class="price-tag">${escapeHtml(item.official)}</span>
+            </div>
+          </div>
+          <div class="machine-body">
+            <dl class="machine-specs">
+              <div class="spec"><dt>CPU / GPU</dt><dd>${escapeHtml(item.cores)}</dd></div>
+              <div class="spec"><dt>硬盘</dt><dd>${escapeHtml(item.storage)}</dd></div>
+              <div class="spec"><dt>屏幕</dt><dd>${escapeHtml(item.display)}</dd></div>
+              <div class="spec"><dt>续航/电池</dt><dd>${escapeHtml(item.battery)}</dd></div>
+              <div class="spec"><dt>接口</dt><dd>${escapeHtml(item.ports)}</dd></div>
+              <div class="spec"><dt>无线/摄像头</dt><dd>${escapeHtml(item.wireless)}</dd></div>
+              <div class="spec"><dt>重量</dt><dd>${escapeHtml(item.weight)}</dd></div>
+            </dl>
+            <div class="machine-foot">
+              <div class="foot-block">
+                <b>电商参考</b>
+                <span>${escapeHtml(item.ecommerce)}</span>
+              </div>
+              <div class="foot-block">
+                <b>定位建议</b>
+                <span>${escapeHtml(item.advice)}</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function render() {
+      const keyword = search.value.trim().toLowerCase();
+      const filtered = machines.filter((item) => {
+        const inLine = activeFilter === "all" || item.line === activeFilter;
+        const haystack = Object.values(item).join(" ").toLowerCase();
+        return inLine && (!keyword || haystack.includes(keyword));
+      });
+
+      renderOverview(filtered.length);
+      renderMachines(filtered);
+      rowCount.textContent = `当前显示 ${filtered.length} / ${machines.length} 个配置档`;
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        buttons.forEach((candidate) => candidate.classList.toggle("active", candidate === button));
+        render();
+      });
+    });
+
+    search.addEventListener("input", render);
+    document.getElementById("print").addEventListener("click", () => window.print());
+    render();
+  </script>
+</body>
+</html>
